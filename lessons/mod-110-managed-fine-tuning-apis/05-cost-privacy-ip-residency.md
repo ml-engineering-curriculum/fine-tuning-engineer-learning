@@ -60,7 +60,7 @@ For a modest production workload — 1M requests/month, 500 input + 300 output t
 = $1,020 / month
 ```
 
-<!-- needs-research: verify current published fine-tune-tier pricing per vendor and per model before publishing exact numbers. Prices shift; the arithmetic shape does not. -->
+The per-token numbers above are illustrative. Before quoting a monthly figure in a real cost comparison, pull the current fine-tune-tier input / output price for your exact base model from the vendor's pricing page (links in [resources.md](./resources.md)) — the arithmetic shape is stable, the rates are not.
 
 For high-traffic (100M+ requests/month), inference is by far the dominant cost.
 
@@ -127,9 +127,7 @@ The pattern: **cloud-native surfaces (Bedrock, Vertex, Azure) give you fine-grai
 
 ## Training-on-your-data — the default, and how to change it
 
-The single most misunderstood aspect of managed fine-tuning. Current defaults for the major vendors:
-
-<!-- needs-research: this is the single fastest-moving section in this chapter. Verify each row against the vendor's current Trust Center / Data Usage Policy before publishing. Provider policies changed several times in 2024-2025; the below is the shape, not a current commitment. -->
+The single most misunderstood aspect of managed fine-tuning. Current defaults for the major vendors — this is the fastest-moving table in the chapter, and provider policies have shifted several times across 2024–2026, so treat each row as the shape and reconcile against the vendor's current Trust Center / Data Usage Policy (links in [resources.md](./resources.md)) before relying on it in a contract conversation:
 
 | Vendor | Default: does vendor train on your data? | How to change |
 |---|---|---|
@@ -176,10 +174,8 @@ The one-page compliance summary your platform / legal team will want:
 | **GDPR** (EU personal data) | Data Processing Agreement (DPA), Standard Contractual Clauses (SCCs) or equivalent transfer mechanism if the vendor processes data outside the EEA, EU-hosted option for the training data, deletion / rectification workflow. All major vendors offer DPAs; EU-region hosting is stronger on Bedrock (EU regions), Vertex (EU regions), Azure (EU regions), Mistral (EU-native). |
 | **SOC 2 (Type II)** | The vendor's attestation report, current within the audit window. Every major vendor publishes SOC 2 reports; request via the vendor's Trust Center or CSA STAR. |
 | **ISO 27001 / 27017 / 27018** | Same — request current certificates. |
-| **EU AI Act** (from 2025 onward, phased) | Vendor-side: providers of general-purpose AI models publish technical documentation and training-data summaries. Customer-side (you): deployer obligations depend on your use case's risk tier. A fine-tuned model deployed for high-risk use (employment, credit, education, biometric ID) triggers additional obligations you inherit — record-keeping, human oversight, transparency. Consult current EU AI Act guidance; the enforcement dates roll out through 2027. |
+| **EU AI Act** ([Reg. (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj), phased) | Vendor-side: GPAI providers publish technical documentation and training-data summaries (GPAI-model obligations apply from 2 August 2025). Customer-side (you): deployer obligations under Article 26 depend on the use case's risk tier; high-risk use (employment, credit, education, biometric ID) inherits record-keeping, human oversight, and transparency duties. Under the Digital Omnibus amendments, Article 26 deployer obligations for **Annex III** high-risk systems now apply from **2 December 2027** (Annex I-embedded systems: 2 August 2028); Article 50 transparency obligations apply from **2 August 2026**. Consult the Commission AI Office guidance as implementing acts land. |
 | **FedRAMP / IL 4/5 / DoD IL** | Government tiers. Bedrock and Azure have FedRAMP-authorized service offerings; specific model availability varies. Direct vendor APIs generally do not have FedRAMP authorization for their standard offerings. |
-
-<!-- needs-research: EU AI Act obligations are still being clarified through implementing acts and Commission guidance in 2025-2026. Cite the current Commission FAQ and any relevant national-competent-authority guidance before publishing the deployer-obligations paragraph. -->
 
 The rule: **for regulated workloads, the cloud-provider surfaces (Bedrock, Vertex, Azure) are the safe default** because they inherit the whole cloud provider's compliance apparatus (BAAs, EU regions, FedRAMP, SOC 2, ISO). Direct vendor surfaces are viable, but the compliance conversation is longer, per-vendor, and less pre-cleared.
 

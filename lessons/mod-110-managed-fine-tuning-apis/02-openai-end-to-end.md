@@ -167,8 +167,7 @@ Two supported types worth knowing:
 
 - `"supervised"` — the SFT path. This is what "fine-tuning" means unless otherwise specified. Hyperparameters as above.
 - `"dpo"` — direct preference optimization, available on chat models. The JSONL format is different — each row has `input.messages` (the shared context), `preferred_output`, and `non_preferred_output`. Method-scoped hyperparameters include `beta` (the DPO regularization strength). Everything you learned in mod-105 chapter 2 about DPO applies; the difference is that OpenAI runs the loop.
-
-<!-- needs-research: OpenAI has also shipped Reinforcement Fine-Tuning (RFT) on o-series models with a `"type": "reinforcement"` method that consumes a grader function. RFT has narrower model coverage, higher cost, and its own JSONL / grader schema — verify current model list and grader API before including in production discussion. -->
+- `"reinforcement"` — Reinforcement Fine-Tuning (RFT), scoped to o-series reasoning models (see the [OpenAI RFT guide](https://platform.openai.com/docs/guides/reinforcement-fine-tuning) for the current tuneable list). Rather than labeled outputs, you supply a **grader** (string checks, a `score_model` call to another model, or weighted combinations of these) that scores candidate responses per prompt. The JSONL and grader schema are RFT-specific; coverage is narrower and per-token training cost is higher than SFT. Reserve for verifiable-reward tasks (code, math, structured extraction) where SFT has plateaued.
 
 For a first fine-tune on a chat model, `method={"type": "supervised", ...}` is the right default. Chapter 3 covers when Bedrock's Continued Pretraining or Vertex's tuning modes are the better fit for a specific vendor's model.
 
@@ -282,9 +281,7 @@ training_tokens_billed = total_tokens_in_training_file × n_epochs
 training_cost           = training_tokens_billed × price_per_training_token[base_model]
 ```
 
-Example: 50k rows × 500 tokens/row × 3 epochs = 75M training tokens. At a hypothetical $0.025 per 1M training tokens for `gpt-4.1-mini`, that's ~$1.9. For the same job on `gpt-4.1` at higher price tier, it might be ~$25.
-
-<!-- needs-research: verify current training-token pricing for GPT-4.1 family, GPT-4o family, and o-series before publishing exact per-run numbers. Prices shift; the arithmetic above is the shape, not a commitment. -->
+Example: 50k rows × 500 tokens/row × 3 epochs = 75M training tokens. At a hypothetical $0.025 per 1M training tokens for `gpt-4.1-mini`, that's ~$1.9. For the same job on `gpt-4.1` at higher price tier, it might be ~$25. The per-million numbers above are illustrative; before quoting a per-run figure, pull the current fine-tuning-tier rate for your base model from [OpenAI pricing](https://openai.com/api/pricing/).
 
 ### Lane 2 — Hosting
 

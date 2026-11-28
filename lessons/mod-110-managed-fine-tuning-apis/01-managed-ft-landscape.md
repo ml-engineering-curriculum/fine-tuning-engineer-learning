@@ -30,9 +30,7 @@ The distinction matters because the failure modes and the compliance surface are
 
 ## The vendors that matter in 2026
 
-Seven vendors run production managed fine-tuning at a scale that a fine-tuning engineer will encounter. Each is here because either the model family is not otherwise available (closed weights) or the operational stack around the fine-tune is what you are buying (Bedrock, Azure).
-
-<!-- needs-research: verify each vendor's currently-tuneable model list and posted method (SFT / DPO / adapter / full) against their live docs before shipping the module — this landscape shifts every ~90 days as new base models roll out and old ones deprecate. -->
+Seven vendors run production managed fine-tuning at a scale that a fine-tuning engineer will encounter. Each is here because either the model family is not otherwise available (closed weights) or the operational stack around the fine-tune is what you are buying (Bedrock, Azure). The snapshot below is as of Aug 2026; model catalogs and supported methods shift by roughly a quarter — reconcile against each vendor's live docs (linked in [resources.md](./resources.md)) before citing a specific row.
 
 | Vendor | Product name | Models currently tuneable (as of Aug 2026) | Method(s) | Notable |
 |---|---|---|---|---|

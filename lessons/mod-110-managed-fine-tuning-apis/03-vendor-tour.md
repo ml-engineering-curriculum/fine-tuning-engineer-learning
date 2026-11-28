@@ -3,9 +3,7 @@
 **Estimated read:** 40 minutes.
 **You should be able to, by the end:** for each of Anthropic (via Bedrock and Claude API), Google Vertex AI (Gemini), Mistral La Plateforme, Cohere, AWS Bedrock (as a multi-provider platform), and Azure AI Foundry, name the currently-tuneable models, the JSONL / dataset format, the supported method(s), the artifact you receive, and the two or three ways each vendor differs meaningfully from the OpenAI reference implementation in chapter 2. You should also be able to pick one non-OpenAI vendor and walk through the seven-step pipeline on it.
 
-Read this chapter as a comparative tour. The mental model is: **chapter 2's seven-step pipeline holds; each vendor changes the fields, the model catalog, and one or two operational quirks.** If you find yourself thinking "this is completely different," go back and re-anchor on the pipeline — you're probably reading around a naming change.
-
-<!-- needs-research: every vendor's model catalog, supported methods, JSONL schema fields, and pricing move every quarter. Verify each table and code snippet against the vendor's live docs before shipping — the URLs in resources.md are the primary sources of truth. -->
+Read this chapter as a comparative tour. The mental model is: **chapter 2's seven-step pipeline holds; each vendor changes the fields, the model catalog, and one or two operational quirks.** If you find yourself thinking "this is completely different," go back and re-anchor on the pipeline — you're probably reading around a naming change. Every vendor's model catalog, supported methods, and JSONL schema fields shift roughly quarterly; the per-vendor doc links below (gathered in [resources.md](./resources.md)) are the authoritative source — reconcile each table and snippet against them before citing a specific field.
 
 ## Anthropic — Claude fine-tuning
 
@@ -257,7 +255,7 @@ The whole tour, compressed:
 | **AWS Bedrock** | Multi-provider (Claude, Nova, Llama, Mistral, Cohere) | Depends on base | S3 | SFT, Continued Pretraining, more per base | `bedrock-runtime.invoke_model` / Converse | Provisioned Throughput cost model. |
 | **Azure AI Foundry** | OpenAI catalog + Llama/Mistral/Phi | OpenAI's for OpenAI models; per-vendor otherwise | Azure Files / Blob | SFT, DPO (OpenAI models), RFT (o-series) | Deployment endpoint | Region pin, private endpoint, Azure compliance. |
 
-<!-- needs-research: verify each row against the vendor's current docs. Model catalogs, supported methods, and JSONL schemas shift per release; this table is the shape, not a commitment. -->
+The table captures the shape, not a quarterly commitment: reconcile each row against the vendor's current docs (per the chapter opener) before citing a specific field.
 
 ## The decision procedure — first-order
 

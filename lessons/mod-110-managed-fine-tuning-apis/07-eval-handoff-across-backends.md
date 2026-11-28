@@ -21,7 +21,7 @@ Mod-108 chapter 6 defined the release gate as a declarative manifest with pinned
 
 For Vertex and Bedrock and any HTTP endpoint that is not OpenAI-shape, either use a compatibility gateway (LiteLLM, an internal proxy that speaks OpenAI-in, vendor-out) or write a small custom backend. The compatibility-gateway pattern is what most teams end up on because the OpenAI backend then works everywhere.
 
-<!-- needs-research: verify current `lm-evaluation-harness` version's backend list and the exact `--model_args` schema for each. Backend names and their argument shapes have shifted across `lm-eval` releases; confirm against the pinned version. -->
+Backend names and the exact `--model_args` schema have shifted across `lm-eval` releases; confirm both against the [interface guide](https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/interface.md) for the version pinned in mod-108 exercise 01 before copying a command line into a gate.
 
 ## Running the OpenAI backend against an OpenAI fine-tune
 
@@ -91,15 +91,13 @@ This is the single largest correctness problem in cross-backend eval.
 
 **Log-likelihood tasks** — MMLU (as scored by choice log-probability), ARC-Challenge, PIQA, WinoGrande, TruthfulQA (mc2 variant), and others in the log-likelihood family — score by asking the model "what is the log-probability you assign to each of these answer choices?" and picking the argmax. This requires the model to expose logprobs over the vocabulary.
 
-The gap:
+The gap (current state as of writing; cross-check per vendor against the API references in [resources.md](./resources.md)):
 
-- **Self-hosted `hf` backend, vLLM's `--enable-prefix-caching` off, OpenAI direct**: logprobs available (OpenAI exposes top-N logprobs on chat completions; earlier there were more restrictions, verify current API).
-- **Anthropic**: logprobs are not exposed on the Claude API in a way that scores full log-likelihood tasks. MMLU-as-log-likelihood is not directly runnable.
-- **Vertex Gemini**: logprobs available on some endpoints, not others; verify per model.
+- **Self-hosted `hf` backend, vLLM's `--enable-prefix-caching` off, OpenAI direct**: logprobs available. OpenAI's Chat Completions API accepts `logprobs=true` + `top_logprobs` (integer in [0, 20]) — see the [API reference](https://platform.openai.com/docs/api-reference/chat/create#chat-create-logprobs). Note that `lm-evaluation-harness`'s chat-completions backend itself is `generate_until`-only and does not route scores through logprobs — if you need log-likelihood scoring on OpenAI, you call the API directly.
+- **Anthropic**: the Claude Messages API does not currently expose logprobs on generated tokens. MMLU-as-log-likelihood is not directly runnable; use the generation variant instead.
+- **Vertex Gemini**: logprobs available on Vertex via the `response_logprobs` / `logprobs` fields on `generateContent` — see the [Vertex logprobs guide](https://developers.googleblog.com/en/unlock-gemini-reasoning-with-logprobs-on-vertex-ai/). Support is being deprecated for Gemini 3.x; confirm for the specific base you're tuning.
 - **Bedrock**: varies by base model; verify per base.
 - **Chat-only OpenAI-compat gateways (LiteLLM etc.) over vendors that don't expose logprobs**: no logprobs.
-
-<!-- needs-research: verify current logprob availability on each vendor. This has been evolving — OpenAI added logprobs to Chat Completions; Anthropic and Vertex have made changes. Cross-check current API docs before publishing exact claims. -->
 
 The workaround: **MMLU-as-generation.** Reformulate the task so the model *generates* the letter of the correct answer rather than being scored by logprob. `lm-evaluation-harness` supports both variants (`mmlu` and `mmlu_generative` variants exist as task groups). The generative version is slightly noisier (requires stop-token discipline, occasional parsing failures) but portable across every chat backend.
 

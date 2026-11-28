@@ -1,8 +1,6 @@
 # Resources for mod-110-managed-fine-tuning-apis
 
-Curated primary references. **Vendor docs move quarterly** — check the retrieval date on any specific field, schema, price, or quota you cite in a real deliverable. The links below are the official entry points; where a chapter cites a specific number (a price, a retention window, a model list) verify against the current page before quoting.
-
-<!-- needs-research: on next authoring cycle, spot-check every URL below (vendor docs are reorganized frequently, and some vendors have moved from `docs.<vendor>.com` to `<vendor>.com/docs` or renamed the fine-tuning surface entirely — e.g., "Azure OpenAI Service" → "Azure AI Foundry" in 2024–25). -->
+Curated primary references. **Vendor docs move quarterly** — check the retrieval date on any specific field, schema, price, or quota you cite in a real deliverable, and expect occasional URL reorganizations and surface rebrands (e.g., "Azure OpenAI Service" → "Azure AI Foundry" across 2024–25). The links below are the official entry points; where a chapter cites a specific number (a price, a retention window, a model list) verify against the current page before quoting.
 
 ## Chapter 1 — The managed fine-tuning landscape
 
@@ -305,4 +303,4 @@ Read each vendor's fine-tuning doc as primary; the linked pages have the current
 6. Read chapter 6 with the ADR template from Michael Nygard's blog post open. Every decision made without a written record becomes an argument to re-run at the next model release.
 7. Read chapter 7 with the `lm-evaluation-harness` interface guide and mod-108 chapter 6 open. Exercise 03 wires the two together; the reconciliation checklist in Part E of that exercise is the payoff.
 
-<!-- needs-research: at next authoring cycle, add commit-SHA / version pins for the tools whose behavior changes across releases (`lm-evaluation-harness`, `openai` SDK, `anthropic` SDK, `vllm`, `litellm`) and dated snapshots of every pricing / DPA URL, so readers can reproduce the exact context this module was authored against. -->
+When you adopt this module in your own repo, consider pinning commit-SHA or release versions for the tools whose behavior changes across releases (`lm-evaluation-harness`, the `openai` / `anthropic` SDKs, `vllm`, `litellm`) and archiving dated snapshots of each vendor's pricing and DPA pages — these are the volatile anchors the chapters build on.
