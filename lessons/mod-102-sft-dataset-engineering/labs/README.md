@@ -1,5 +1,7 @@
 # Labs for mod-102-sft-dataset-engineering (SFT Dataset Engineering: From Raw Conversations to Training-Ready Mixes)
 
-Planned labs:
+Guided, step-by-step hands-on sessions. These are shorter and more scripted than the open-ended [`exercises/`](../exercises/) — the labs walk you through specific commands and expected outputs so you build mechanical fluency with one technique at a time, while the exercises ask you to produce a full artifact from scratch.
 
-- `lab-01` — lab-01
+- [`lab-01-minhash-jaccard-fluency-drill.md`](lab-01-minhash-jaccard-fluency-drill.md) — Build MinHash signatures and Jaccard estimates on two authored near-duplicate SFT rows; watch the `datasketch` LSH threshold decide neighborhoods; reproduce the short-response false positive and the LSH s-curve the chapter cites. ~45 minutes, no GPU required. Companion: chapter 2.
+- [`lab-02-ngram-decontamination-scan-against-gsm8k.md`](lab-02-ngram-decontamination-scan-against-gsm8k.md) — Build the eval n-gram set for GSM8K `test` at `n = 8` and `n = 13`, scan four authored training rows with known contamination status, see the "paraphrase" failure mode of n-gram overlap, and write a chapter-1-schema-compliant `decontam` field onto surviving rows. ~50 minutes, requires `datasets` and HF Hub access. Companion: chapter 3.
+- [`lab-03-temperature-sampled-mix-ratio-simulator.md`](lab-03-temperature-sampled-mix-ratio-simulator.md) — Simulate `p_i ∝ n_i^α` sampling on three sources with sizes spanning two orders of magnitude; compare proportional-to-size, temperature-adjusted, and explicit per-source weights; observe up-/downsample factors and the task-clustering anti-pattern. ~40 minutes, pure Python + `numpy`. Companion: chapter 6.
