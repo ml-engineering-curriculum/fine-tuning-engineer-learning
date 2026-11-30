@@ -1,5 +1,7 @@
 # Labs for mod-103-supervised-fine-tuning (Supervised Fine-Tuning End-to-End)
 
-Planned labs:
+Guided, step-by-step hands-on sessions. These are shorter and more scripted than the open-ended [`exercises/`](../exercises/) — the labs walk you through specific commands and expected outputs so you build mechanical fluency with one technique at a time, while the exercises ask you to run (and defend) a full SFT job end to end.
 
-- `lab-01` — lab-01
+- [`lab-01-effective-batch-size-arithmetic-drill.md`](lab-01-effective-batch-size-arithmetic-drill.md) — Encode the chapter-2 effective-batch-size formula as a `RunPlan` dataclass, reproduce chapter 3's worked-example numbers, run four scripted scenarios, and spot three traps around `gradient_accumulation_steps`, `save_steps` / `eval_steps`, and warmup floors on short runs. ~40 minutes, no GPU required. Companion: chapters 2, 3.
+- [`lab-02-loss-curve-shape-classifier-drill.md`](lab-02-loss-curve-shape-classifier-drill.md) — Generate six synthetic loss curves modeled on chapter 4's named shapes, plot them in the two-curve (train + eval) view, classify each against chapter 4's shape guide, and name the diagnostic scalar you would reach for next for each deviation. ~45 minutes, no GPU required (`numpy` + `matplotlib`). Companion: chapter 4.
+- [`lab-03-run-manifest-emission-drill.md`](lab-03-run-manifest-emission-drill.md) — Author a `build_manifest.py` that emits the six-section chapter-6 manifest, hash a toy dataset, verify the hash catches a single-byte change, round-trip the config back out of the YAML, and simulate the post-run `outputs` fill-in. ~40 minutes, no GPU required (`pyyaml`). Companion: chapter 6.
