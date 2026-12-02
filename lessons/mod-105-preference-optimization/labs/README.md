@@ -1,5 +1,7 @@
 # Labs for mod-105-preference-optimization (Preference Optimization: RLHF, DPO, ORPO, KTO, and the Modern Family)
 
-Planned labs:
+Guided practice sessions. Each lab is scripted, pure-arithmetic (no GPU, no training), and takes 40–50 minutes. The labs complement the module's `exercises/` — the exercises commit to full training runs; the labs build the mechanical fluency the exercises assume.
 
-- `lab-01` — lab-01
+- [`lab-01-dpo-loss-and-implicit-reward-arithmetic-drill.md`](lab-01-dpo-loss-and-implicit-reward-arithmetic-drill.md) — compute the DPO loss, implicit rewards, margins, and accuracy by hand on synthetic log-prob batches; sweep β; verify the partition-function cancellation numerically; reproduce the log-prob-deflation fingerprint; extend to IPO's squared loss and SimPO's length-normalized reward. Companion: chapter 5, chapter 6 (IPO / SimPO).
+- [`lab-02-preference-failure-mode-diagnostics-drill.md`](lab-02-preference-failure-mode-diagnostics-drill.md) — read six synthetic diagnostic logs (KL / reward / logps / length / held-out eval) and classify each into one of chapter 7's four failure modes (reward hacking, length bias, KL collapse, reference drift) or the two DPO-specific cousins (log-prob deflation, overfitting). Companion: chapter 7, chapters 4 and 5's diagnostic-reading sections.
+- [`lab-03-preference-pair-length-bias-audit-drill.md`](lab-03-preference-pair-length-bias-audit-drill.md) — audit a synthetic preference set for length bias; compute the trivial-length-scorer pairwise accuracy, the chapter-3 length-conditional accuracy gap, and the dataset-card length-statistics numbers; apply chapter 2's three ordered mitigations (length-delta filter, length-balancing, length-normalized objective). Companion: chapter 2, chapter 3 ("Evaluating a reward model"), chapter 7's length-bias section.
