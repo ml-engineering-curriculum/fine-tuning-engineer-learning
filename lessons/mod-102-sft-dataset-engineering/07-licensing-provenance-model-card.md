@@ -60,7 +60,7 @@ The exhaustive list of licenses on the HF Hub is large; the practically-relevant
 
 ### Vendor terms of use (not an OSS license)
 
-- **OpenAI Terms of Use**, **Anthropic Commercial Terms**, **Google Vertex terms**. These are *not* licenses in the OSS sense; they are contractual terms between you and the vendor. Outputs generated under them carry the vendor's restrictions; the vendor's terms often explicitly restrict use to train competing models. <!-- needs-research: on the next research cycle, confirm the current OpenAI and Anthropic Terms of Use sections that govern training-on-outputs and re-cite with URL and effective date; these terms shift and any citation goes stale quickly -->
+- **OpenAI Terms of Use**, **Anthropic Commercial Terms**, **Google Vertex terms**. These are *not* licenses in the OSS sense; they are contractual terms between you and the vendor. Outputs generated under them carry the vendor's restrictions; the vendor's terms often explicitly restrict use to train competing models — e.g., OpenAI Terms of Use (effective 2026-01-01), "Using our Services → What you cannot do": "Use Output to develop models that compete with OpenAI." (https://openai.com/policies/row-terms-of-use/); Anthropic Commercial Terms (effective 2025-06-17) §D.4 similarly prohibits using the Services to "train competing AI models" (https://www.anthropic.com/legal/commercial-terms). Re-check both before shipping — these pages are versioned and move.
 
 ### "License: other" / no license
 

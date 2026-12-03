@@ -75,7 +75,7 @@ Produce `licensing_trace.md` containing:
 2. A resolution paragraph for every yellow row: what obligation does the mix inherit, and how does the model card discharge it?
 3. A named model-card license conclusion: given the mix, what license (or terms) will the resulting model be distributed under?
 
-If the mix contains outputs from a proprietary teacher (OpenAI, Anthropic, Google) and your redistribution intent is anything other than internal, this is where you either resolve the vendor-terms question or drop that source. <!-- needs-research: on the next research cycle, add pointers to current OpenAI and Anthropic Terms of Use sections governing outputs used for training competing models, with URLs and effective dates -->
+If the mix contains outputs from a proprietary teacher (OpenAI, Anthropic, Google) and your redistribution intent is anything other than internal, this is where you either resolve the vendor-terms question or drop that source. The relevant vendor clauses to cite in your trace: OpenAI Terms of Use (effective 2026-01-01), "Using our Services → What you cannot do" — "Use Output to develop models that compete with OpenAI." (https://openai.com/policies/row-terms-of-use/); Anthropic Commercial Terms of Service (effective 2025-06-17), §D.4 Use Restrictions, prohibiting access to the Services "to build a competing product or service, including to train competing AI models" (https://www.anthropic.com/legal/commercial-terms). Re-verify both URLs before you submit — these terms are updated frequently.
 
 ### Part E — Draft the model card data section
 

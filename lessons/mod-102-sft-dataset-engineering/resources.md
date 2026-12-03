@@ -117,7 +117,11 @@ Curated primary references. Prefer these sources — the paper of record, the of
 - **Qwen license** — https://github.com/QwenLM/Qwen2.5/blob/main/LICENSE
 - **NVIDIA Open Model License / Nemotron terms** — released with the Nemotron-4 340B family; see the model card on the HF Hub. https://huggingface.co/nvidia/Nemotron-4-340B-Instruct
 
-<!-- needs-research: on the next research cycle, verify the current OpenAI Terms of Use and Anthropic Commercial Terms sections that govern outputs used to train competing models, and add the precise URLs + effective dates. These terms shift more often than an authored curriculum can track, and citing them here without a live check risks going stale. -->
+### Vendor terms of use (contractual, not OSS)
+
+- **OpenAI Terms of Use** (effective 2026-01-01) — "Using our Services → What you cannot do" prohibits using Output to develop competing models. https://openai.com/policies/row-terms-of-use/
+- **Anthropic Commercial Terms of Service** (effective 2025-06-17) — §D.4 Use Restrictions prohibits using the Services to train competing AI models. https://www.anthropic.com/legal/commercial-terms
+- Both are versioned pages; re-fetch and confirm the effective date before citing in a shipped model card.
 
 ### Reference open-model cards worth reading end to end
 
@@ -134,5 +138,3 @@ Curated primary references. Prefer these sources — the paper of record, the of
 4. Skim the Self-Instruct paper before chapter 5; skim WizardLM (Evol-Instruct) if you plan to use it.
 5. Read the Tülu 3 data card end to end before chapter 6 and exercise 05 — it is the reference for what a documented open mix looks like.
 6. Read Model Cards for Model Reporting (Mitchell et al.) and one full model card of your choice before writing your own in exercise 05.
-
-<!-- needs-research: on the next authoring cycle, add version pins for the tooling links (datasets, transformers, trl, axolotl) so future readers land on the version this module was authored against. -->
