@@ -1,5 +1,7 @@
 # Labs for mod-106-safety-alignment-tuning (Safety and Alignment Tuning)
 
-Planned labs:
+Guided drills that build fluency with the material in the lecture chapters. Each lab is a focused, no-GPU exercise that complements but does not duplicate the module's [`exercises/`](../exercises/) (which are longer, end-to-end hands-on sessions).
 
-- `lab-01` — lab-01
+- [`lab-01-safety-dashboard-arithmetic-drill.md`](lab-01-safety-dashboard-arithmetic-drill.md) — compute the four chapter-5 safety-eval axes (refusal, over-refusal, jailbreak resistance + gap, harm-policy adherence), Wilson 95% CIs, response-length deltas, and cross-judge agreement from synthetic judge-label arrays. Scripted, pure arithmetic. Leaves you able to read a real `metrics/{model}/{benchmark}.json` and verify its numbers by hand.
+- [`lab-02-red-team-intake-triage-drill.md`](lab-02-red-team-intake-triage-drill.md) — walk 12 realistic raw red-team submissions through the chapter-4 intake pipeline (canonical schema, severity rubric, attack / harm categorization, chapter-4 pattern-A/B/C conversion) and apply the chapter-6 escalate-rather-than-train decision. Document and judgment work; no code.
+- [`lab-03-constitution-authoring-and-principle-audit-drill.md`](lab-03-constitution-authoring-and-principle-audit-drill.md) — author a ~12-principle constitution across chapter 3's five required categories (harmlessness / helpfulness / honesty / voice / domain), then audit eight pre-generated critique-and-revise traces for class match, style consistency, over-refusal risk, honesty issues, and constitution-vs-output mismatch. Document and judgment work; no model generations.
