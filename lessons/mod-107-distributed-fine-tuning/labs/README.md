@@ -1,5 +1,7 @@
 # Labs for mod-107-distributed-fine-tuning (Distributed Fine-Tuning at the Operator Altitude)
 
-Planned labs:
+Guided drills that build fluency with the material in the lecture chapters. Each lab is a focused, no-GPU exercise that complements but does not duplicate the module's [`exercises/`](../exercises/) (which are longer, hands-on sessions that run real distributed training and real profiler traces on real hardware).
 
-- `lab-01` — lab-01
+- [`lab-01-memory-budget-arithmetic-drill.md`](lab-01-memory-budget-arithmetic-drill.md) — compute per-rank memory for any (model size, world size, dtype, ZeRO stage, offload) tuple from chapters 1, 4, and 7, reproduce chapter 1's 7B ZeRO table and chapter 4's Llama-3.1-8B worked budget, verify the `s²` attention-memory fingerprint when FlashAttention is off, and decide "will this fit?" for a sheet of candidate configs. Scripted, pure arithmetic. Leaves you able to defend any chapter-4 budget line without launching a run.
+- [`lab-02-mfu-and-throughput-arithmetic-drill.md`](lab-02-mfu-and-throughput-arithmetic-drill.md) — compute tok/s/GPU and MFU from the chapter-5 PaLM-style formula, reproduce the chapter-5 Llama-3.1-8B 77% worked example, catch the three canonical miscounts (HFU-relabeled-as-MFU, sparsity-inclusive peak, total-vs-per-GPU), pattern-match MFU numbers against chapter 5's "What a bad number usually means" table, and project chapter-7 wall clock and cost. Scripted, pure arithmetic.
+- [`lab-03-nccl-log-triage-drill.md`](lab-03-nccl-log-triage-drill.md) — triage seven realistic log fragments (OOM at step 0, silent FSDP misconfiguration, NCCL peer unreachable, silent hang from code-path divergence, load imbalance under variable sequences, eval callback shape mismatch, `nccl-tests` below vendor spec), naming the family, the evidence line, the fastest-to-surface knob, the fix category, and whether to self-fix or escalate per chapter 7's handoff. Reading-and-judgment drill; no code.
