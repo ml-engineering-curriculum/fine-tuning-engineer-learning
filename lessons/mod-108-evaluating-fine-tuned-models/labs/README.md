@@ -1,5 +1,9 @@
 # Labs for mod-108-evaluating-fine-tuned-models (Evaluating Fine-Tuned Models)
 
-Planned labs:
+These labs are guided, hands-on drills that build the judgment and arithmetic muscles the module's exercises and the release-gate work assume. They are deliberately small, no-GPU, and non-duplicative of the module's five exercises — the exercises do the large end-to-end work; the labs drill the reflexes that the exercises depend on.
 
-- `lab-01` — lab-01
+- [`lab-01-reproducibility-and-flag-triage-drill.md`](lab-01-reproducibility-and-flag-triage-drill.md) — 50 min. Judgment drill. Given a bank of 10 realistic `lm_eval` reports (commands, results-JSON excerpts, model-card quotes, cross-run deltas), classify each as reproducible / comparable / broken-and-why, identify the drifted chapter-1 pin, and prescribe the chapter-2 or chapter-7 fix. Builds the reflex: is this number *comparable* to the reference it is being diffed against? Covers chapters 1, 2, 7.
+- [`lab-02-release-gate-statistics-arithmetic-drill.md`](lab-02-release-gate-statistics-arithmetic-drill.md) — 60 min. Arithmetic drill. Compute bootstrap 95% CIs, McNemar's exact test, and the Wilcoxon signed-rank test on toy per-item score vectors for binary, continuous, and pairwise metrics. Apply chapter 6's threshold rules and arrive at the four-way verdict (`improved` / `regressed` / `no-signif-change` / `insufficient-signal`). Builds the reflex: is this delta *statistically real*? Covers chapter 6.
+- [`lab-03-judge-bias-triage-drill.md`](lab-03-judge-bias-triage-drill.md) — 55 min. Judgment drill. Given a bank of 10 realistic LLM-as-judge artifacts (single-answer scores, pairwise verdicts, anchor-set agreement), identify which of chapter 4's four biases (position, verbosity, self-preference, style) is most likely corrupting the number, pick the specific chapter-4 control, and produce the manifest remediation. Also covers the three chapter-4 "wrong-tool" cases. Builds the reflex: is this judged number *trustworthy*? Covers chapter 4.
+
+Suggested order: lab-01 → lab-02 → lab-03. Lab-01 teaches which numbers are comparable; lab-02 teaches whether comparable deltas are real; lab-03 teaches whether judged numbers can be trusted at all. All three are prerequisites for reading [`exercise-05`](../exercises/exercise-05-release-gate-eval-report.md)'s regression report critically.
