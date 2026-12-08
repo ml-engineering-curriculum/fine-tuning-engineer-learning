@@ -46,10 +46,8 @@ Curated primary references. Prefer these — the paper of record, the official d
 
 ### Leaderboards (verify current task lists before citing)
 
-- Hugging Face Open LLM Leaderboard (v2 tasks: IFEval, BBH, MATH-Lvl-5, GPQA, MuSR, MMLU-Pro) — https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard
+- Hugging Face Open LLM Leaderboard (v2 tasks: IFEval, BBH, MATH-Lvl-5, GPQA, MuSR, MMLU-Pro; closed to new submissions on 2025-03-13) — https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard
 - Open LLM Leaderboard v2 blog post — https://huggingface.co/spaces/open-llm-leaderboard/blog
-
-<!-- needs-research: verify the current v2 task list against the leaderboard page before quoting any specific set in a training report; the mix has evolved. -->
 
 ## Chapter 3 — Task-specific held-out evals
 
@@ -134,15 +132,13 @@ Curated primary references. Prefer these — the paper of record, the official d
 - E5 embeddings (`intfloat/e5-large-v2`) — https://huggingface.co/intfloat/e5-large-v2
 - FAISS (approximate nearest-neighbor for large training corpora) — https://github.com/facebookresearch/faiss
 
-### Model-card contamination-disclosure exemplars
+### Model-card / paper contamination-disclosure references (vendor practices vary release-to-release — check each before citing)
 
-- Llama 3 model card (contamination section) — https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md
-- Llama 2 paper (§4.6, "Data Contamination") — https://arxiv.org/abs/2307.09288
+- Llama 3 model card and technical report (the card itself is terse; the technical report has the contamination discussion) — https://github.com/meta-llama/llama3/blob/main/MODEL_CARD.md and https://arxiv.org/abs/2407.21783
+- Llama 2 paper (§A.6, "Data Contamination") — https://arxiv.org/abs/2307.09288
 - Mistral / Mixtral model cards — https://huggingface.co/mistralai
-- Qwen 2.5 report — https://arxiv.org/abs/2412.15115
+- Qwen 2.5 report (§3.2 n-gram-overlap exclusion of contaminated data) — https://arxiv.org/abs/2412.15115
 - Gemma 2 technical report — https://arxiv.org/abs/2408.00118
-
-<!-- needs-research: on next authoring cycle, verify which of these model cards still contain a dedicated data-contamination section (the vendors' disclosure practices vary release-to-release). -->
 
 ## Chapter 6 — The release-gate eval suite and regression report
 
@@ -224,4 +220,4 @@ Read the eval sections end-to-end when in doubt about how to present a number.
 6. Read chapter 6 last of the core chapters — everything before it produces the numbers; chapter 6 is what turns them into a decision. Exercise 05 wires it end to end.
 7. Return to chapter 7 as a reference the first time you hit a "the eval regressed but the model looks fine" mystery. Its checklist is the fastest triage tool in the module.
 
-<!-- needs-research: on the next authoring cycle, add version pins for the `lm-evaluation-harness`, `alpaca_eval`, `bigcode-evaluation-harness`, `sentence-transformers`, `vllm`, and `sglang` links so future readers land on the version this module was authored against. Judge-model version tags (`gpt-4o-2024-08-06`, `claude-sonnet-4-5`, etc.) also drift and should be re-verified. -->
+> Versioning note: tool links above (`lm-evaluation-harness`, `alpaca_eval`, `bigcode-evaluation-harness`, `sentence-transformers`, `vllm`, `sglang`) point at `main`/latest and the APIs drift; judge-model version tags on managed APIs drift too. Pin the exact version you ran in the training report rather than relying on these pointers.

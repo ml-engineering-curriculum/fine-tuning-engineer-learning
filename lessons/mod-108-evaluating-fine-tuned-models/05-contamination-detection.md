@@ -125,9 +125,7 @@ The strongest of the three, and the only one with formal statistical guarantees.
 - A model that was trained on the file has (weakly) memorized the order — so the model prefers the *canonical* ordering of items when scoring the joint likelihood of the whole file, compared to a random permutation of the same items.
 - Compare the model's log-likelihood of the canonical order against many shuffled orderings; a statistically significant preference for the canonical order is evidence of contamination.
 
-This is powerful because it works even when the model does not verbatim-emit the items — the statistical fingerprint of training-set membership shows up in relative log-probabilities. Reference implementations exist for `lm-evaluation-harness` and some open evaluation stacks.
-
-<!-- needs-research: verify whether a maintained implementation of Oren et al. lives inside the current lm-evaluation-harness release; the community has produced several and they diverge in detail. -->
+This is powerful because it works even when the model does not verbatim-emit the items — the statistical fingerprint of training-set membership shows up in relative log-probabilities. The paper authors' reference implementation (the "Sharded Rank Comparison Test") lives at [`tatsu-lab/test_set_contamination`](https://github.com/tatsu-lab/test_set_contamination); community re-implementations live in several open evaluation stacks and diverge in detail. (The current `lm-evaluation-harness` release ships only n-gram-overlap decontamination, not this probe — see [`docs/decontamination.md`](https://github.com/EleutherAI/lm-evaluation-harness/blob/master/docs/decontamination.md).)
 
 ## Contamination severity: what to do with a hit
 

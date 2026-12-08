@@ -312,11 +312,9 @@ And the two output fields to interpret carefully:
 Two commonly-cited aggregates:
 
 - **Open LLM Leaderboard v1** (Hugging Face, deprecated) averaged ARC, HellaSwag, MMLU, TruthfulQA-mc2, WinoGrande, GSM8K.
-- **Open LLM Leaderboard v2** replaced those with IFEval, BBH, MATH-Lvl-5, GPQA, MuSR, MMLU-Pro on grounds that the v1 tasks had saturated. This is closer to what current publications report.
+- **Open LLM Leaderboard v2** replaced those with IFEval, BBH, MATH-Lvl-5, GPQA, MuSR, MMLU-Pro on grounds that the v1 tasks had saturated. This is closer to what current publications report. (Hugging Face closed v2 to new submissions on 2025-03-13, so the leaderboard is now a frozen snapshot rather than a live board — [open_llm_leaderboard](https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard).)
 
 Neither aggregate is a magic number. A "leaderboard score" is a convenience for cross-model ranking; for a release gate, report the per-task numbers with confidence intervals and let the reader (or the automated gate) aggregate as they see fit.
-
-<!-- needs-research: the Open LLM Leaderboard v2 task list has evolved; verify the current set at HF before citing in a training report. -->
 
 ## Chat template and few-shot: the interaction that eats afternoons
 

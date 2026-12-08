@@ -112,9 +112,7 @@ Approximate wall-clock and cost for a well-tuned suite on a single 7B model (sin
 | Safety eval (HarmBench-style, 400 items) | 15–40 min | 1 GPU + judge API | $10–40 |
 | **Total per release** | **~3–6 hours** | **1 GPU + API** | **~$25–100** |
 
-These numbers are illustrative and shift with model size, backend, sampling budget, and judge choice — but the shape holds. **Judged evals dominate cost; benchmark evals dominate wall-clock.** Chapter 6 discusses how to run the fast lanes on every commit and reserve the expensive lanes for release candidates.
-
-<!-- needs-research: the exact wall-clocks depend heavily on backend and hardware; treat as order-of-magnitude anchors, not commitments. -->
+These numbers are illustrative and shift with model size, backend, sampling budget, and judge choice — treat them as order-of-magnitude anchors, not commitments. **Judged evals dominate cost; benchmark evals dominate wall-clock.** Chapter 6 discusses how to run the fast lanes on every commit and reserve the expensive lanes for release candidates.
 
 ## The eval altitude
 
