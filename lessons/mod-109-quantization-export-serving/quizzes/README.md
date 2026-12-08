@@ -1,3 +1,5 @@
 # Quantization, Export, and Serving Adapted Models quizzes
 
-Authored under the autonomous fill-in loop.
+Knowledge-check quizzes for `mod-109-quantization-export-serving`. Each question tests whether you can *apply* the chapter's rules to a decision you would make on a real serving deploy, not whether you can recite the prose. Answer each question before scrolling to the key; each explanation names the chapter it comes from.
+
+- [`quiz-01-quantization-export-serving-knowledge-check.md`](quiz-01-quantization-export-serving-knowledge-check.md) — 11 multiple-choice questions covering chapters 1–7 (the quantization landscape and the KV-cache boundary, GPTQ / AWQ / bitsandbytes calibration and failure modes, merge vs. multi-LoRA memory math and base-revision safety, vLLM engine args that decide behavior, vLLM / TGI `--quantization` / `--quantize` flag discipline on quantized checkpoints, the GGUF k-quant ladder and conversion equivalence checks, the TTFT / ITL / E2E latency distinction, the KV-cache capacity ceiling vs. load-test operating point, and the latency / quality SLO split in the serving runbook).
