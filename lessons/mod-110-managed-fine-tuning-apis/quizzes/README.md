@@ -1,3 +1,5 @@
-# Managed Fine-Tuning APIs quizzes
+# Quizzes for mod-110-managed-fine-tuning-apis (Managed Fine-Tuning APIs)
 
-Authored under the autonomous fill-in loop.
+Knowledge-check quizzes that test whether you can *apply* the module's rules — not recite them. Each quiz names the chapter every answer comes from so you can calibrate what to re-read.
+
+- [`quiz-01-managed-fine-tuning-apis-knowledge-check.md`](quiz-01-managed-fine-tuning-apis-knowledge-check.md) — 11 multiple-choice questions covering chapters 1–7. Topics: the managed-vs-self-hosted framing and the seven-vendor landscape (ch 1); OpenAI's JSONL shape and turn-level loss masking (ch 2); per-vendor role / system-prompt conventions (ch 3); converter correctness and the round-trip test (ch 4); the four-lane cost model, Bedrock Provisioned Throughput, and the Shape-A/B/C weight-ownership framing (ch 5); the five-axis decision framework, the capability probe, and the ADR exit-trigger discipline (ch 6); the `lm-evaluation-harness` API backends, the log-likelihood gap, the compatibility-gateway pattern, and the hosted released-artifact record (ch 7). Answer key with chapter citations at the bottom.
