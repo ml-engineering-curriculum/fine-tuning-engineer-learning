@@ -1,0 +1,126 @@
+# quiz-01: Post-Training Systems Design Knowledge Check
+
+**Format:** 11 multiple-choice questions.
+**Covers:** chapters 1–7 of `mod-111-post-training-systems-design`.
+**How to use:** answer every question before scrolling to the key. Each explanation names the chapter it comes from. Distractors are written to sound plausible if you only skimmed the chapter — reason from the chapter's underlying rule, not from the surface phrasing.
+
+The questions test whether you can *apply* the module's rules to a decision you would make on a real fine-tuning platform intake, release, or incident — not whether you can recite the chapter's prose.
+
+---
+
+## Questions
+
+### 1. A product manager walks into intake with "we want to improve the assistant — we think a DPO run would do it." The fine-tuning lead needs one question that surfaces whether the proposal is scoped enough to start. Chapter 1's "four failure modes of intake" names which question kills **problem drift** specifically?
+
+- A. "Have you reserved GPU capacity?"
+- B. **"What is the number today, and what number are we shipping?"** This is chapter 1's named "killer question" for problem drift: if neither a measured baseline nor a target exists, section 1 of the proposal reads "improve quality" and everything downstream is speculative. Chapter 1: "The single most common intake failure is that this section reads 'improve quality.' Every conversation from that point forward argues past each other." The question forces a measured baseline and a quantified target on the table before any technique is picked.
+- C. "Can we just run DPO on the existing model?"
+- D. "Is Llama or Qwen the right base?"
+
+### 2. In chapter 1's proposal template, one section is called out as "load-bearing" — the one that, if left vague, guarantees the project cannot promote even if everything else is sharp. Which section matches?
+
+- A. Section 1 (Problem and product goal).
+- B. **Section 2 (Success metric and eval plan).** Chapter 1: "Section 2 is the load-bearing section. Every metric needs a dataset, a threshold, and a cadence — using mod-108's vocabulary — with a primary product metric, capability-regression guardrails, and a safety floor." Chapter 1's killer question for this section: "*how would we know if this failed?*" If the sponsor cannot describe what "failed" looks like operationally, no downstream release gate (chapter 5), model card (chapter 6), or monitoring (chapter 7) rescues the project — they all depend on section 2's numbers being real. The chapter's rule: "If any metric is TBD at intake, the project is not scoped enough to start."
+- C. Section 3 (Base-model shortlist).
+- D. Section 5 (Cost, timeline, and staffing).
+
+### 3. A fine-tuning engineer builds chapter 2's nine-axis scorecard, scores three candidates, then — noticing their preferred base is one point behind — raises the `license` weight from 2× to 3× "because redistribution intent might change." Chapter 2 names this move specifically. Which option matches?
+
+- A. The engineer is right — weights are a judgment call and should be refined iteratively against the data.
+- B. The engineer is right because license always weighs 3× when redistribution is uncertain.
+- C. **The engineer committed "base-preference laundering" — setting weights *after* scoring in order to produce the preferred verdict.** Chapter 2's rule verbatim: "Set weights *before* scoring. Doing it in the other order — score, then tune weights until the preferred base wins — is base-preference laundering." Chapter 2's weight-setting defaults name license at 3× when weights are redistributing derivatives externally, 2× behind an API, 1× internal-only — the ladder is set up-front against the proposal's redistribution intent, not retroactively against which candidate is leading. The fix is to lock the weights at proposal time (chapter 1 proposal section 3 references chapter 2's rubric version), record them in the scorecard's `Weights` block, and let the score fall where it falls.
+- D. The engineer should raise the weight to 4× to be safe.
+
+### 4. The serving budget on a project is 1× A10G (24 GB). A teammate says "that caps us at 8B; we can't fine-tune anything larger." Chapter 2's axis 3 disagrees with the reasoning, not necessarily the conclusion. Which option matches?
+
+- A. The teammate is right — serving budget directly equals the parameter ceiling for both training and serving.
+- B. The teammate is right only if quantization is disabled.
+- C. **Chapter 2 separates serving size from training size: fine-tune a larger base with QLoRA (mod-104 ch2), quantize to 4-bit for serving (mod-109 ch3), fit the serving budget, preserve the capability a smaller base cannot match.** Chapter 2's axis 3: "A larger base with QLoRA (mod-104 ch2) is often the right answer even under a tight serving budget: quantize to AWQ / GPTQ 4-bit for serving (mod-109 ch3), fit an 8B ~= 4 GB, and preserve the capability that a smaller base cannot match. Do not conflate 'we can only afford to serve 8B' with 'we can only fine-tune 8B' — the two are the same only for full-parameter runs." Chapter 2's "common mistakes on this axis" list names this one explicitly: "Confusing serving size with training size. Fine-tune a 70B with QLoRA, quantize to 4-bit for serving, fit in the serving budget. Do not disqualify a base because full-parameter would not fit." The right scoring is `size / HW ceiling = 1` (fits with a quantization step) rather than `0` (does not fit).
+- D. The teammate is right because QLoRA cannot be served at inference time.
+
+### 5. A team has a chat product, ~5k high-quality preference pairs, modest GPU budget, and no prior DPO pipeline. The lead asks which of chapter 3's four default stacks to open with. Which option matches the chapter's selection heuristic?
+
+- A. Stack A (SFT-only), because the preference data is small.
+- B. **Stack B (SFT then DPO), unless a specific reason pushes elsewhere — this is chapter 3's documented default.** Chapter 3: "Start with Stack B unless you have a specific reason to pick another. Fall back to Stack A when the metric is pure behavior and rank is not the problem. Fall back to Stack C when the compute or the data budget is small. Move to Stack D when you have a real reward signal and the team is ready to operate the RL loop." Chapter 3's DPO sizing rule covers the 5k-pair case directly: "DPO on a Stack B chat product typically wants 1 000–20 000 pairs" — 5k is squarely in-band. Stack C (ORPO/KTO) is chapter 3's fallback for *budget-constrained* or very-small preference data; the question says "modest" compute, not critically constrained, so B remains the default. Stack D needs a programmable reward (unit tests, tool-call success); a chat product with pairwise preferences does not meet that threshold.
+- C. Stack C (joint ORPO), because it's simpler operationally.
+- D. Stack D (SFT then PPO-RLHF), because RL is always more powerful than DPO.
+
+### 6. Chapter 3's SFT-sizing section names a specific pathology that a pure task-specific SFT run tends to create and that a mix of capability-preserving data prevents. Which option matches?
+
+- A. Over-regularization — the model becomes too cautious.
+- B. Length explosion — the model produces very long responses.
+- C. **Catastrophic forgetting on general capability — the model gets better at the target task and worse at everything else.** Chapter 3: "A pure-task SFT run risks catastrophic forgetting on general capability (mod-103 ch5) — the model gets better at billing tickets and worse at everything else. A common ratio is 30–60% capability-preserving mix, 40–70% task-specific, at total row counts ≥ 20 000." Chapter 3's "where the budget goes wrong" list makes the diagnostic explicit: "Too much task-specific SFT, too little capability mix. Diagnostic: task metric improves; MMLU / MT-Bench / IFEval regress > 2 pp. Fix: raise mix to 40–60% of total SFT rows." The capability-preserving mix (Tulu-3, no_robots, OpenAssistant slices) is what holds the mod-108 gate's capability guardrails steady while the task-specific slice moves the primary metric.
+- D. Reward hacking — the model finds shortcuts in the data.
+
+### 7. Chapter 4's decision tree turns on diagnosing which *gap* is causing the model to miss the metric. A model answers confidently but makes up facts about customer contracts it couldn't have seen in pretraining; when the correct contract text is pasted into the prompt, the answer becomes correct. Chapter 4 names this as which gap, pointing to which option?
+
+- A. Behavior gap → fine-tune.
+- B. Capability gap → buy a bigger model tier.
+- C. **Knowledge gap → RAG. The chapter's named test confirms it: "Give the model the correct fact in the prompt. Does the answer become correct? If yes, the failure is knowledge, and RAG closes it."** Chapter 4 adds the anti-pattern explicitly: "fine-tuning to 'teach the model the docs.' Fine-tuning on your knowledge base is a slow, lossy, expensive way to do what RAG does natively — and worse, the fine-tune has to be redone every time the knowledge base changes. RAG is a live query; fine-tuning is a stale snapshot." Chapter 4's list of "three product patterns where fine-tuning is (almost) always wrong first" names this exact case — "Teach the model our documentation" — as the canonical fine-tune-shaped hole a fine-tuning engineer will feel gravity toward. Fill the hole with RAG; only consider fine-tuning if the RAG baseline (test 4) falls short *after* it is in place.
+- D. Action gap → tool wiring.
+
+### 8. Three artifacts feed chapter 5's release-verdict document: the mod-108 release-gate report, the mod-106 safety report card, and the mod-102 dataset card. A fine-tuning engineer argues "our safety and gate numbers are strong, so the unresolved red license on one SFT source can promote with a disclosure." Chapter 5's "three-card composition" rule rejects this. Which option matches?
+
+- A. Correct — strong safety and gate numbers compensate for a dataset card flag.
+- B. Correct, provided the disclosure names the specific license concern.
+- C. **The three cards are AND-ed, not averaged: a "pass" on one card does not compensate for a "fail" on another.** Chapter 5 verbatim: "The three-card composition has one non-obvious rule: a 'pass' on one card does not compensate for a 'fail' on another. A model can have perfect safety numbers but a dataset card with an unresolved license blocker — that model does not ship. A model can have a permissive dataset and a good release-gate report but a safety-report regression on the harm taxonomy — that model does not ship. The three are AND-ed, not averaged." An unresolved license is a dataset-card fail and is *by itself* a block — no amount of gate or safety signal rescues it. The remediation is to resolve the license verdict (drop the source, acquire the right license, re-collect the slice from a permitted source) and re-write the dataset card to green before the verdict document can read APPROVE. `APPROVE_WITH_DISCLOSURE` is for soft-gate shortfalls with compensating controls, not for hard-gate fails on any of the three cards.
+- D. Correct if the license disclosure is accepted by governance in writing.
+
+### 9. A release captain proposes "if v3.1 breaks in production, we'll retrain v3.0 from the saved dataset — it's only a few hours of GPU work." Chapter 5's rollback-runbook section calls this out specifically. Which option matches?
+
+- A. The captain is right — on-demand retraining is a modern rollback.
+- B. The captain is right if the retrain is scripted end-to-end.
+- C. **Chapter 5's anti-pattern list names this: "Rollback that requires re-training. If your rollback path requires re-running the previous release's SFT, you don't have a rollback — you have a re-run. Keep prior artifacts materialized within the rollback window."** Chapter 5's rollback section is explicit about shape: "A rollback that requires expert intervention at 3 AM is a rollback that fails. Write the runbook to be executable by an on-call engineer who has never touched the fine-tune before." The chapter's registry schema records `rollback_target` as a *materialized artifact* pointer (prior artifact URI or managed model ID + its own serving runbook), and the runbook's "Perform the rollback" step is a router flip or a `kubectl set image`, not a training trigger. The rollback window (default 30 days) is the time during which v3.0 stays *live-callable* — not the time during which you promise to be able to rebuild it. If the registry allows retire-before-the-window, retire fails closed when outstanding rollback demand exists.
+- D. The captain is right if v2.4 is still in production.
+
+### 10. A governance reviewer rejects a model card with the note "please address §6." The card's section 6 reads: "This model has no known limitations." Chapter 6 names this exact move as a card failure mode. Which option matches?
+
+- A. Section 6 is fine — if the eval passed, limitations are not required.
+- B. Section 6 is fine — chapter 6 only requires limitations when the eval failed.
+- C. **"No known limitations" is a red flag — chapter 6 calls it out as the sign that the card was not reviewed carefully, because real fine-tunes have real limitations.** Chapter 6's section-6 rule: "The list of known limitations is the section that governance reviewers most respect. A card that says 'no known limitations' is a card that has not been reviewed carefully. Real fine-tunes have real limitations; naming them is what earns trust." Chapter 6's "two failure modes of the card" list adds the operational framing: "The card is a template. The card exists with all nine sections filled with placeholder text. This passes cursory review but not a real one; a governance reviewer who sees 'no known limitations' ends the review and asks for a rewrite. Fix: peer review of the card is a required step before the release-review meeting." The right section 6 cites concrete, product-relevant failure modes — hallucinated numbers at a measured rate, misclassification on a named edge case, length drift on a specific prompt class — each with the runtime compensation (mod-106 ch6) that guards it.
+- D. Section 6 is fine — the limitations belong in the dataset card, not the model card.
+
+### 11. Chapter 7's maturity ladder names four rungs: "we did one fine-tune," "we have a repeatable workflow," "we operate a pipeline," "we operate a platform." A team currently sits on rung 2 and asks for the chapter-named signal that tells them it is time to invest in moving to rung 3. Which option matches?
+
+- A. The team has just hired a second fine-tuning engineer.
+- B. The team's latest release-gate run showed a 2 pp regression on MMLU.
+- C. **The signal is that the team is running the same manual steps for the fifth time and the cost of manual has started to exceed the cost of automation.** Chapter 7's rung-2 "signal to move up": "you're running the same manual steps for the fifth time and the cost of manual is exceeding the cost of automation." The chapter's broader rule on the ladder: "Not every organization needs the top rung; many are fine at rung 2. Naming the rungs helps a team place themselves and decide what to invest in." Chapter 7's rung-3 signal to move up is different (and more specific): "you're supporting more than 10 products, or you have both self-hosted and managed fine-tunes, or governance / regulatory obligations require formal audit trails that manual workflows cannot support." The chapter also names the inverse trap: "if the platform's overhead exceeds the value it provides for the number of models in flight, drop back to rung 3. Platforms are appropriate to scale; over-platforming a small operation is a form of waste." The question's "fifth time" cue maps directly to the rung-2 signal — not to a release-gate regression (that is a per-release issue, not a maturity-level one) and not to a hire (headcount doesn't move you up the ladder; repeatability does).
+- D. The team has decided to adopt a quarterly cadence.
+
+---
+
+## Answer key
+
+1. **B.** Chapter 1 ("The four failure modes of intake, and the question that kills each"): "Problem drift. 'We want to improve the assistant' — section 1 is a paragraph, but nothing in it is measurable. Killer question: *what is the number today, and what number are we shipping?* If neither exists, the problem is not scoped." The other three failure modes have their own killer questions (metric vagueness → "show me the JSONL"; base-locked-in-before-data → "what would change if the data budget were 5k rows?"; cost unmodeled → "if we spend twice the estimated budget and hit the metric, is the project still net-positive?"). The vocabulary matters — surfacing which failure mode you are in is what makes the intake meeting productive.
+
+2. **B.** Chapter 1 ("Section 2 — Success metric and eval plan"): "Section 2 is the load-bearing section. Every metric needs a dataset, a threshold, and a cadence — using mod-108's vocabulary — with a primary product metric, capability-regression guardrails, and a safety floor." Chapter 1's killer question is "how would we know if this failed?" If the sponsor cannot describe what "failed" looks like operationally, the metric is not sharp enough to fine-tune against and no downstream release gate (chapter 5), model card (chapter 6), or monitoring (chapter 7) can rescue the project.
+
+3. **C.** Chapter 2 ("Weight-setting is a judgment, not a formula") names this exactly: "Set weights *before* scoring. Doing it in the other order — score, then tune weights until the preferred base wins — is base-preference laundering." Chapter 2's default weight ladder is set against the proposal's redistribution intent (chapter 1 section 3) — 3× when redistributing derivatives externally, 2× behind an API, 1× internal-only — and is recorded in the scorecard's `Weights` block at proposal time, not after the scoring step. Any later revision requires a versioned scorecard (`base_scorecard.v2.md`) with an ADR note on what changed.
+
+4. **C.** Chapter 2 ("Axis 3 — Size and hardware ceiling") separates serving size from training size: "A larger base with QLoRA is often the right answer even under a tight serving budget: quantize to AWQ / GPTQ 4-bit for serving, fit an 8B ~= 4 GB, and preserve the capability that a smaller base cannot match." Chapter 2's "common mistakes" list names "Confusing serving size with training size" as a canonical failure mode. The correct axis-3 score for a base that fits with a quantization step is 1, not 0.
+
+5. **B.** Chapter 3 ("The four default stacks" and "Selection heuristic in one paragraph"): "Start with Stack B unless you have a specific reason to pick another." Chapter 3's preference-sizing rule puts a 5k-pair budget squarely inside the DPO sweet spot (1 000–20 000 pairs). Stack C is the chapter's named fallback for *budget-constrained* or *very-small* preference data; Stack D requires a programmable reward (unit tests, tool-call success, process rewards) that a pairwise-preference chat product does not supply.
+
+6. **C.** Chapter 3 ("SFT slice — the row-count rules"): "A pure-task SFT run risks catastrophic forgetting on general capability — the model gets better at billing tickets and worse at everything else. A common ratio is 30–60% capability-preserving mix, 40–70% task-specific, at total row counts ≥ 20 000." Chapter 3's "where the budget goes wrong" list makes the signal explicit: "Diagnostic: task metric improves; MMLU / MT-Bench / IFEval regress > 2 pp. Fix: raise mix to 40–60% of total SFT rows." The mix slice must be representative of the base's original chat surface (Tulu-3, no_robots, OpenAssistant slices), not whatever public dataset was lying around.
+
+7. **C.** Chapter 4 ("The four gaps — Knowledge gap → RAG"): "Signal. The model produces confidently wrong facts about entities, documents, or events it could not have seen in pretraining. Errors are *lookups*, not *reasoning*. Test. Give the model the correct fact in the prompt. Does the answer become correct? If yes, the failure is knowledge, and RAG closes it." Chapter 4's "three product patterns where fine-tuning is (almost) always wrong first" list names this case ("Teach the model our documentation") as a canonical fine-tune-shaped hole that RAG fills better. The fine-tune-anti-pattern is explicit: the fine-tune has to be redone every time the knowledge base changes; RAG is a live query, fine-tuning is a stale snapshot.
+
+8. **C.** Chapter 5 ("Composing the three cards"): "The three-card composition has one non-obvious rule: a 'pass' on one card does not compensate for a 'fail' on another. A model can have perfect safety numbers but a dataset card with an unresolved license blocker — that model does not ship. A model can have a permissive dataset and a good release-gate report but a safety-report regression on the harm taxonomy — that model does not ship. The three are AND-ed, not averaged." `APPROVE_WITH_DISCLOSURE` is for soft-gate shortfalls on an in-scope card with a compensating control — not for hard-gate fails on license, PII, or contamination.
+
+9. **C.** Chapter 5 ("Six anti-patterns"): "Rollback that requires re-training. If your rollback path requires re-running the previous release's SFT, you don't have a rollback — you have a re-run. Keep prior artifacts materialized within the rollback window." Chapter 5's rollback-runbook template steps 3–5 are router / deploy / registry operations, not training triggers; the registry's `rollback_target` field is a pointer to a *materialized artifact* (self-hosted URI or managed model ID) that is still callable within the rollback window (default 30 days). Retire-before-the-window must fail closed if outstanding rollback demand exists.
+
+10. **C.** Chapter 6 ("Section 6 — Safety and known limitations"): "The list of known limitations is the section that governance reviewers most respect. A card that says 'no known limitations' is a card that has not been reviewed carefully. Real fine-tunes have real limitations; naming them is what earns trust." Chapter 6's "two failure modes of the card" adds the operational fix: peer review of the card is a required step before the release-review meeting; a template-filled card cannot promote.
+
+11. **C.** Chapter 7 ("Rung 2 — We have a repeatable fine-tuning workflow" → "Signal to move up"): "you're running the same manual steps for the fifth time and the cost of manual is exceeding the cost of automation." The ladder rungs each have specific move-up signals — rung 1 → rung 2 when a second product needs a fine-tune or the model gets traffic; rung 2 → rung 3 as above; rung 3 → rung 4 when supporting 10+ products, mixing self-hosted and managed, or regulatory obligations require formal audit trails. Chapter 7 also names the inverse warning: "if the platform's overhead exceeds the value it provides for the number of models in flight, drop back to rung 3. Platforms are appropriate to scale; over-platforming a small operation is a form of waste." Headcount, per-release regressions, and cadence choices do not themselves move a team up or down the ladder — repeatability-of-process does.
+
+---
+
+## If you missed several
+
+- Question 1 or 2 missed: re-read [`01-from-product-goal-to-proposal.md`](../01-from-product-goal-to-proposal.md), especially "Section 2 — Success metric and eval plan" and "The four failure modes of intake, and the question that kills each." Then revisit [`exercise-02`](../exercises/exercise-02-dataset-budget-allocation-across-objectives.md)'s goal-pin requirement.
+- Question 3 or 4 missed: re-read [`02-base-model-selection.md`](../02-base-model-selection.md), especially "Weight-setting is a judgment, not a formula," "Axis 3 — Size and hardware ceiling," and "Common mistakes on this axis." Then revisit [`exercise-01`](../exercises/exercise-01-base-model-selection-rubric.md).
+- Question 5 or 6 missed: re-read [`03-dataset-budget-across-objectives.md`](../03-dataset-budget-across-objectives.md), especially "The four default stacks," the selection heuristic, "SFT slice — the row-count rules," and "Where the budget goes wrong." Then revisit [`exercise-02`](../exercises/exercise-02-dataset-budget-allocation-across-objectives.md).
+- Question 7 missed: re-read [`04-fine-tune-vs-rag-vs-prompt.md`](../04-fine-tune-vs-rag-vs-prompt.md), especially "The four gaps" and "Three product patterns where fine-tuning is (almost) always wrong first." Then revisit [`exercise-04`](../exercises/exercise-04-fine-tune-vs-rag-vs-prompt-decision-doc.md).
+- Question 8 or 9 missed: re-read [`05-release-gates-registry-rollback.md`](../05-release-gates-registry-rollback.md), especially "Composing the three cards," "The rollback runbook," and "Six anti-patterns." Then revisit [`exercise-03`](../exercises/exercise-03-release-gates-and-rollback-design.md).
+- Question 10 missed: re-read [`06-model-cards-and-release-review.md`](../06-model-cards-and-release-review.md), especially "Section 6 — Safety and known limitations" and "Two failure modes of the card."
+- Question 11 missed: re-read [`07-post-training-as-platform-property.md`](../07-post-training-as-platform-property.md), especially "The maturity ladder" and the per-rung "signal to move up" bullets.

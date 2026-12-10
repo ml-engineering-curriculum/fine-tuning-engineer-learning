@@ -1,5 +1,7 @@
 # Labs for mod-111-post-training-systems-design (Post-Training Systems Design)
 
-Planned labs:
+Each lab is a guided, judgment-drill companion to one or more chapters — short cases with an answer key, no training, no eval runs, no API budget. They do not duplicate the module's [`exercises/`](../exercises/), which produce the full artifact bundle for one scenario; the labs build the diagnostic reflexes that the exercises (and the real intake / release / incident loops) assume you already have.
 
-- `lab-01` — lab-01
+- [`lab-01-proposal-intake-sharpening-drill.md`](lab-01-proposal-intake-sharpening-drill.md) — 55 minutes. Companion to chapter 1. Classify six fuzzy proposal excerpts against chapter 1's four named intake failure modes (problem drift, metric vagueness, base-locked-in-before-data, cost-unmodeled), name the chapter-1 "killer question" that surfaces each at intake, and rewrite the offending section into chapter-1-compliant shape.
+- [`lab-02-model-card-red-pen-drill.md`](lab-02-model-card-red-pen-drill.md) — 55 minutes. Companion to chapter 6 (and chapter 5's "Composing the three cards" rule). Mark seven model-card section drafts as PASS / REWRITE / NEEDS_DISCLOSURE, name the chapter-6 section rule each violates, and rewrite each into chapter-6-compliant shape. Covers §1–§6 and §9 of the model card schema.
+- [`lab-03-post-launch-drift-and-maturity-drill.md`](lab-03-post-launch-drift-and-maturity-drill.md) — 50 minutes. Companion to chapter 7 (and chapter 5's rollback-window and retirement mechanics). Classify eight post-launch signals against chapter 7's three drift kinds (traffic / artifact / vendor-dependency) and four non-drift categories (cost / retirement / cadence / maturity), name the chapter-7 response, pin the incident-delta artifacts (rollback / incident report / gate delta / card delta / ADR delta), and place one team on chapter 7's four-rung maturity ladder.
