@@ -124,8 +124,6 @@ Curated primary references. Prefer these sources — the paper of record, the of
 - SimPO reference implementation (Meng et al.) — https://github.com/princeton-nlp/SimPO
 - ORPO reference implementation (Hong et al.) — https://github.com/xfactlab/orpo
 
-<!-- needs-research: GRPO's `GRPOTrainer` argument surface has evolved in the TRL 0.14–0.20 series; before quoting `num_generations` / `beta` defaults verbatim in a shipped training script, verify against the exact TRL version you pinned. -->
-
 ## Chapter 7 — Reward Hacking, Length Bias, KL Collapse, Reference Drift
 
 ### Papers
@@ -169,5 +167,3 @@ Curated primary references. Prefer these sources — the paper of record, the of
 6. Read Gao, Schulman, and Hilton, 2023 before chapter 7. It is short, precise, and the empirical bedrock under most of chapter 7's failure-mode framing.
 7. Read the Singhal et al. length-correlations paper alongside chapter 7's length-bias section — many of the chapter's diagnostic tests come directly from that paper.
 8. Optional but recommended: skim DeepSeek-R1 (2025) before exercise 05's GRPO track. It is the current paper of reference for what GRPO actually delivers at scale.
-
-<!-- needs-research: on the next authoring cycle, add version pins for TRL, transformers, peft, and bitsandbytes matching the versions this module was authored against. Also verify the alignment-handbook and open-instruct URLs still point to the current default branches (both repos have restructured before). -->

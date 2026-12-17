@@ -168,9 +168,7 @@ Compared to PPO:
 - With no value model, if the group is uniformly bad (all K responses fail the verifier), you have zero variance and no learning signal on that prompt. Filter or resample.
 - KL penalty tuning still matters — the "no reward model" version does not exempt you from KL collapse (chapter 7).
 
-**TRL implementation:** `GRPOTrainer` and `GRPOConfig`, added in recent TRL versions (~0.14+). Pass a `reward_funcs` callable that takes `(prompts, completions) → rewards`. The trainer does the group sampling and normalization.
-
-<!-- needs-research: pin the exact TRL version that stabilizes GRPOTrainer's API. It was introduced in the 0.14 series but its argument surface has evolved. Confirm before quoting API names in exercise-05. -->
+**TRL implementation:** `GRPOTrainer` and `GRPOConfig`, [added in TRL v0.14.0](https://github.com/huggingface/trl/releases/tag/v0.14.0) (Jan 2025). Pass a `reward_funcs` callable that takes `(prompts, completions) → rewards`. The trainer does the group sampling and normalization. The argument surface has continued to evolve across subsequent releases, so pin your TRL version before quoting API names.
 
 ## CPO — Contrastive Preference Optimization
 

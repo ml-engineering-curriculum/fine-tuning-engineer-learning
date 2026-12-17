@@ -64,11 +64,9 @@ The wall-clock breakdown is heavily skewed toward step 2 (generation) — a sing
 TRL's PPO trainer has been re-worked significantly. Two lineages you will encounter:
 
 - **Legacy `PPOTrainer`** — the original TRL PPO interface (2022–2024). Simpler API; less feature-complete; uses `AutoModelForCausalLMWithValueHead`.
-- **PPOv2 / rewritten `PPOTrainer`** — introduced in TRL ~0.9, aligned closely with the InstructGPT recipe (Huang et al., 2024 "The N+ Implementation Details of RLHF with PPO"). More configuration, more diagnostic surface. Current default in modern TRL.
+- **PPOv2 / rewritten `PPOTrainer`** — introduced in TRL ~0.9 as `PPOv2Trainer`, aligned closely with the InstructGPT recipe (Huang et al., 2024 "The N+ Implementation Details of RLHF with PPO"). The legacy `PPOTrainer` was deprecated in v0.11.0, and in v0.12.0 `PPOv2Trainer` was renamed to `PPOTrainer`, becoming the default. More configuration, more diagnostic surface. (See the [v0.11.0](https://github.com/huggingface/trl/releases/tag/v0.11.0) and [v0.12.0](https://github.com/huggingface/trl/releases/tag/v0.12.0) release notes.)
 
-The rest of this chapter uses the modern (post-0.9) `PPOTrainer` API. Older tutorials will read differently; pin your TRL version.
-
-<!-- needs-research: pin the exact TRL version this API is stable in when authoring the exercise-03 lab notebook. `PPOTrainer` argument surface has shifted between 0.9, 0.11, and 0.15 series. -->
+The rest of this chapter uses the modern (post-0.12) `PPOTrainer` API. Older tutorials will read differently; pin your TRL version.
 
 A working setup:
 
